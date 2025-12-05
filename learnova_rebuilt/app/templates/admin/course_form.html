@@ -1,0 +1,29 @@
+{% extends 'admin/dashboard.html' %}
+{% block admin_extra %}
+<h2 class="text-xl mb-4">{{ 'Edit' if editing else 'Create' }} Course</h2>
+<form method="POST" enctype="multipart/form-data" class="bg-white p-4 rounded shadow max-w-2xl">
+  <input name="title" placeholder="Title" class="w-full border p-2 mb-2" value="{{ course.title if course else '' }}" required>
+  <textarea name="description" placeholder="Description" class="w-full border p-2 mb-2">{{ course.description if course else '' }}</textarea>
+  <label class="block mb-1">Thumbnail</label>
+  <input type="file" name="thumbnail" class="mb-2">
+  <label class="block mb-1">Upload video files (multiple allowed)</label>
+  <input type="file" name="videos" multiple class="mb-2">
+  <label class="block mb-1">Or paste video URLs (one per line)</label>
+  <textarea name="video_urls" class="w-full border p-2 mb-2" placeholder="https://..."></textarea>
+  <button type="submit" class="bg-indigo-700 text-white px-4 py-2 rounded">Save</button>
+</form>
+
+{% if editing and course %}
+<h3 class="mt-6">Existing videos</h3>
+<ul>
+  {% for v in course.videos %}
+  <li class="bg-white p-2 rounded flex justify-between items-center mb-2">
+    <div>{{ v.title or v.video_url }}</div>
+    <form method="POST" action="{{ url_for('admin.delete_video', cid=course.id, vid=v.id) }}" onsubmit="return confirm('Remove video?');">
+      <button class="px-2 py-1 bg-red-200 rounded">Remove</button>
+    </form>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

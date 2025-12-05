@@ -1,0 +1,9 @@
+<!doctype html>
+<html>
+<head>{% include 'partials/head.html' %}</head>
+<body class="bg-gray-100 text-gray-900">
+  {% block content %}{% endblock %}
+<script src="https://cdn.plyr.io/3.7.8/plyr.polyfilled.js"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="flex min-h-screen">
+  <aside class="w-64 bg-indigo-700 text-white p-6">
+    <h2 class="text-xl font-bold mb-4">Learnova (Admin)</h2>
+    <nav class="space-y-2">
+      <a href="{{ url_for('admin.dashboard') }}" class="block p-2 rounded hover:bg-indigo-600">Dashboard</a>
+      <a href="{{ url_for('admin.users') }}" class="block p-2 rounded hover:bg-indigo-600">Users</a>
+      <a href="{{ url_for('admin.courses') }}" class="block p-2 rounded hover:bg-indigo-600">Courses</a>
+      <a href="{{ url_for('admin.enrollments') }}" class="block p-2 rounded hover:bg-indigo-600">Enrollments</a>
+      <a href="{{ url_for('admin.notifications') }}" class="block p-2 rounded hover:bg-indigo-600">Notifications</a>
+      <a href="{{ url_for('auth.logout') }}" class="block p-2 rounded text-red-200 hover:bg-indigo-600">Logout</a>
+    </nav>
+  </aside>
+  <main class="flex-1 p-8">
+    <h1 class="text-2xl font-bold mb-4">Admin dashboard</h1>
+    <div class="grid grid-cols-3 gap-6 mb-6">
+      <div class="bg-white p-6 rounded shadow"><div class="text-sm text-gray-500">Total users</div><div class="text-2xl font-bold">{{ stats.total_users }}</div></div>
+      <div class="bg-white p-6 rounded shadow"><div class="text-sm text-gray-500">Total courses</div><div class="text-2xl font-bold">{{ stats.total_courses }}</div></div>
+      <div class="bg-white p-6 rounded shadow"><div class="text-sm text-gray-500">Total enrollments</div><div class="text-2xl font-bold">{{ stats.total_enrollments }}</div></div>
+    </div>
+    <h2 class="text-xl mb-3">Recent courses</h2>
+    {% for c in recent_courses %}
+      <div class="bg-white p-3 rounded shadow mb-3 flex justify-between">
+        <div><div class="font-semibold">{{ c.title }}</div><div class="text-sm text-gray-500">{{ c.description[:120] }}</div></div>
+        <div class="flex gap-2">
+          <a href="{{ url_for('course.view', course_id=c.id) }}" class="px-3 py-1 bg-blue-200 rounded">View</a>
+          <a href="{{ url_for('admin.edit_course', cid=c.id) }}" class="px-3 py-1 bg-yellow-200 rounded">Edit</a>
+        </div>
+      </div>
+    {% endfor %}
+    {% block admin_extra %}{% endblock %}
+  </main>
+</div>
+{% endblock %}

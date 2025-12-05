@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="min-h-screen flex items-center justify-center">
+  <form method="POST" enctype="multipart/form-data" class="bg-white p-8 rounded shadow w-96">
+    <h1 class="text-2xl font-bold mb-4">Sign up</h1>
+    <input name="username" placeholder="username" class="w-full border p-2 rounded mb-3" required>
+    <input name="email" placeholder="email (optional)" class="w-full border p-2 rounded mb-3">
+    <input name="password" type="password" placeholder="password" class="w-full border p-2 rounded mb-3" required>
+    <label class="text-sm">Profile picture</label>
+    <input type="file" name="profile_pic" class="w-full mb-3">
+    <button class="w-full bg-green-600 text-white py-2 rounded">Create account</button>
+  </form>
+</div>
+{% endblock %}

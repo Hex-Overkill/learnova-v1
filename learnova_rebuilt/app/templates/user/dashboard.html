@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="flex min-h-screen bg-gradient-to-br from-blue-50 to-white">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-blue-100/80 backdrop-blur-lg p-6 shadow-lg border-r border-blue-200">
+    <div class="text-center mb-6">
+
+      {% if user.profile_pic %}
+        <img src="{{ url_for('static', filename='uploads/profile/' + user.profile_pic) }}"
+             class="w-24 h-24 rounded-full mx-auto object-cover ring-4 ring-blue-200 shadow-md">
+      {% else %}
+        <div class="w-24 h-24 rounded-full bg-indigo-600 mx-auto flex items-center justify-center 
+                    text-white font-bold text-3xl shadow-md ring-4 ring-blue-200">
+          {{ user.username[0]|upper }}
+        </div>
+      {% endif %}
+
+      <div class="font-bold mt-3 text-lg text-gray-700">{{ user.username }}</div>
+    </div>
+
+    <nav class="space-y-2">
+      <a href="{{ url_for('user.dashboard') }}"
+         class="block p-3 rounded-xl hover:bg-blue-200 hover:text-blue-700 transition">
+         📊 Dashboard
+      </a>
+
+      <a href="{{ url_for('user.view_notifications') }}"
+         class="block p-3 rounded-xl hover:bg-blue-200 hover:text-blue-700 transition">
+         🔔 Notifications
+      </a>
+
+      <a href="{{ url_for('user.about') }}"
+         class="block p-3 rounded-xl hover:bg-blue-200 hover:text-blue-700 transition">
+         📱 About & App
+      </a>
+
+      <a href="{{ url_for('auth.logout') }}"
+         class="block p-3 rounded-xl hover:bg-red-100 hover:text-red-600 transition text-red-500 font-semibold">
+         🚪 Logout
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main -->
+  <main class="flex-1 p-10">
+    <h1 class="text-3xl font-extrabold text-blue-700 mb-6 tracking-wide">Courses</h1>
+
+    <!-- Courses Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+      {% for c in all_courses %}
+      <div class="bg-white/80 backdrop-blur-md p-5 rounded-2xl shadow-lg border border-blue-100 
+                  hover:shadow-xl transition transform hover:-translate-y-1">
+
+        <div class="font-bold text-lg text-gray-800 mb-1">{{ c.title }}</div>
+        <div class="text-sm text-gray-500 mb-4">
+          {{ c.description[:120] }}...
+        </div>
+
+        <div class="flex gap-2">
+          {% if c.id in enrolled_ids %}
+            <form method="POST" action="{{ url_for('user.unenroll', cid=c.id) }}">
+              <button class="bg-red-500 text-white px-4 py-2 rounded-xl shadow hover:bg-red-600 transition">
+                Unenroll
+              </button>
+            </form>
+          {% else %}
+            <form method="POST" action="{{ url_for('user.enroll', cid=c.id) }}">
+              <button class="bg-green-600 text-white px-4 py-2 rounded-xl shadow hover:bg-green-700 transition">
+                Enroll
+              </button>
+            </form>
+          {% endif %}
+
+          <a href="{{ url_for('course.view', course_id=c.id) }}"
+             class="bg-blue-600 text-white px-4 py-2 rounded-xl shadow hover:bg-blue-700 transition">
+            Watch
+          </a>
+        </div>
+
+      </div>
+      {% endfor %}
+
+    </div>
+
+    <!-- Contact / App Section -->
+    <div class="mt-10 bg-white/80 backdrop-blur-md p-6 rounded-2xl shadow border border-blue-100 max-w-md">
+      <h3 class="font-bold text-xl text-gray-800 mb-3">Contact Admin</h3>
+
+      <div class="flex gap-3">
+        <a href="https://wa.me/{{ whatsapp }}" target="_blank"
+           class="bg-green-500 text-white px-4 py-2 rounded-xl shadow hover:bg-green-600 transition">
+          WhatsApp
+        </a>
+
+        <a href="{{ facebook }}" target="_blank"
+           class="bg-blue-700 text-white px-4 py-2 rounded-xl shadow hover:bg-blue-800 transition">
+          Facebook
+        </a>
+      </div>
+
+      <div class="mt-4">
+        <a href="{{ drive_link }}" target="_blank"
+           class="text-blue-700 font-semibold hover:underline">
+          📲 Download Android App
+        </a>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+{% endblock %}

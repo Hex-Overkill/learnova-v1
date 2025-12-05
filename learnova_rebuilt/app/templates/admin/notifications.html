@@ -1,0 +1,21 @@
+{% extends 'admin/dashboard.html' %}
+{% block admin_extra %}
+<form method="POST" action="{{ url_for('admin.notifications_create') }}" class="mb-4">
+  <input name="title" placeholder="Title" class="border p-2 w-full mb-2" required>
+  <textarea name="body" placeholder="Message" class="border p-2 w-full mb-2" required></textarea>
+  <div class="mb-2">
+    <label class="text-sm">Select users (leave empty to send to ALL)</label>
+    <div class="max-h-40 overflow-auto border p-2">
+      {% for u in users %}<label class="block"><input type="checkbox" name="user_ids" value="{{ u.id }}"> {{ u.username }}</label>{% endfor %}
+    </div>
+  </div>
+  <button class="bg-indigo-700 text-white px-4 py-2 rounded">Send</button>
+</form>
+
+<h3 class="mt-4">Notifications</h3>
+<ul>
+  {% for n in notifications %}
+    <li class="bg-white p-3 rounded mb-2"><strong>{{ n.title }}</strong><div class="text-sm text-gray-600">{{ n.body }}</div><div class="text-xs text-gray-400">{{ n.created_at }}</div></li>
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'admin/dashboard.html' %}
+{% block admin_extra %}
+<div class="mb-4">
+  <a href="{{ url_for('admin.create_user') }}" class="bg-green-600 text-white px-3 py-2 rounded">Create user</a>
+</div>
+<table class="w-full bg-white rounded shadow">
+  <thead class="bg-gray-100"><tr><th class="p-2">ID</th><th class="p-2">Username</th><th class="p-2">Email</th><th class="p-2">Admin</th><th class="p-2">Actions</th></tr></thead>
+  <tbody>
+    {% for u in users %}
+    <tr class="border-b">
+      <td class="p-2">{{ u.id }}</td>
+      <td class="p-2">{{ u.username }}</td>
+      <td class="p-2">{{ u.email or '' }}</td>
+      <td class="p-2">{{ 'Yes' if u.is_admin else 'No' }}</td>
+      <td class="p-2">
+        <form method="POST" action="{{ url_for('admin.delete_user', uid=u.id) }}" onsubmit="return confirm('Delete user?');" style="display:inline">
+          <button class="px-2 py-1 bg-red-200 rounded">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

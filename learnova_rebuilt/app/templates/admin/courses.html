@@ -1,0 +1,23 @@
+{% extends 'admin/dashboard.html' %}
+{% block admin_extra %}
+<div class="mb-4">
+  <a href="{{ url_for('admin.create_course') }}" class="bg-indigo-700 text-white px-3 py-2 rounded">Create Course</a>
+</div>
+<div class="space-y-3">
+  {% for c in courses %}
+  <div class="bg-white p-3 rounded shadow flex justify-between items-center">
+    <div>
+      <div class="font-semibold">{{ c.title }}</div>
+      <div class="text-sm text-gray-500">{{ c.description[:140] }}</div>
+    </div>
+    <div class="flex gap-2">
+      <a href="{{ url_for('course.view', course_id=c.id) }}" class="px-3 py-1 bg-blue-200 rounded">View</a>
+      <a href="{{ url_for('admin.edit_course', cid=c.id) }}" class="px-3 py-1 bg-yellow-200 rounded">Edit</a>
+      <form method="POST" action="{{ url_for('admin.delete_course', cid=c.id) }}" onsubmit="return confirm('Delete course?');">
+        <button class="px-3 py-1 bg-red-200 rounded">Delete</button>
+      </form>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
